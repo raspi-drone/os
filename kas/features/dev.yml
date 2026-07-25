@@ -7,8 +7,23 @@ local_conf_header:
 
     IMAGE_INSTALL:append = " \
         gdb \
+        git \
         strace \
         tcpdump \
         vim \
         btop \
+        ldd \
+        python3-pip \
+        python3-colcon-common-extensions \
+        openssh-ssh \
+        openssh-scp \
     "
+
+    # rootfs-A/B slots are fixed at 4G (layers/meta-drone/wic/drone-image.wks.in);
+    # give dev builds headroom for vscode-server, extensions, gdb symbols, etc.
+    IMAGE_ROOTFS_EXTRA_SPACE = "2500000"
+
+    # Allow SSH from the local LAN/WiFi, not just wg0 - avoids routing
+    # local dev traffic (VS Code Remote-SSH, etc.) over the WireGuard
+    # tunnel/internet when laptop and CM5 are on the same network.
+    DRONE_DEV_FIREWALL = "1"
