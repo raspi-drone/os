@@ -30,6 +30,14 @@ The firewall uses the following principles:
 
 This ensures that the drone remains inaccessible from external networks unless connected through the VPN.
 
+### Dev builds
+
+When `DRONE_DEV_FIREWALL = "1"` (set by `kas/features/dev.yml`), `nftables-dev.conf` is
+installed instead: it additionally allows SSH from `wlan0`, so on-site development
+traffic doesn't get routed over `wg0`/the internet when the laptop and CM5 share a
+LAN. Since root login has no password, this must never be enabled on a production
+image.
+
 ## Installation
 
 Add the layer containing this bbappend and include `nftables` in the image:
@@ -193,6 +201,7 @@ Because `/etc/nftables.conf` is installed from the Yocto build, firewall changes
 recipes-network/drone-firewall/
 ├── files
 │   ├── nftables.conf
+│   ├── nftables-dev.conf
 │   └── nftables.service
 └── nftables_%.bbappend
 ```
