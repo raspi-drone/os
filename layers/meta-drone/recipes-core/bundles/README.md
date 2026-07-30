@@ -33,7 +33,8 @@ bundles/
     ├── modem/
     │   └── mm-apn.nmconnection
     └── ros/
-        └── mavros_params.yaml
+        ├── mavros_params.yaml
+        └── ardupilot_params.yaml
 ```
 
 ## PKI Setup
@@ -84,7 +85,9 @@ bundle-input/
 └── config-root/
     ├── wireguard/wg0.nmconnection
     ├── modem/mm-apn.nmconnection
-    └── ros/mavros_params.yaml
+    └── ros/
+        ├── mavros_params.yaml
+        └── ardupilot_params.yaml
 ```
 
 The hook uses `$RAUC_BUNDLE_MOUNT_POINT` to locate the bundle content and

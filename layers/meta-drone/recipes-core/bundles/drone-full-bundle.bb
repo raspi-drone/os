@@ -6,6 +6,7 @@ SRC_URI = " \
     file://wireguard/wg0.nmconnection \
     file://modem/mm-apn.nmconnection \
     file://ros/mavros_params.yaml \
+    file://ros/ardupilot_params.yaml \
 "
 
 S = "${WORKDIR}"
@@ -30,6 +31,7 @@ do_compile() {
     install -m 0600 ${WORKDIR}/wireguard/wg0.nmconnection ${WORKDIR}/config-root/wireguard/
     install -m 0600 ${WORKDIR}/modem/mm-apn.nmconnection ${WORKDIR}/config-root/modem/
     install -m 0644 ${WORKDIR}/ros/mavros_params.yaml ${WORKDIR}/config-root/ros/
+    install -m 0644 ${WORKDIR}/ros/ardupilot_params.yaml ${WORKDIR}/config-root/ros/
 
     cat > ${WORKDIR}/bundle-input/hook.sh << 'HOOK'
 #!/bin/sh
@@ -58,6 +60,7 @@ HOOK
     install -m 0600 ${WORKDIR}/wireguard/wg0.nmconnection ${WORKDIR}/bundle-input/config-root/wireguard/
     install -m 0600 ${WORKDIR}/modem/mm-apn.nmconnection ${WORKDIR}/bundle-input/config-root/modem/
     install -m 0644 ${WORKDIR}/ros/mavros_params.yaml ${WORKDIR}/bundle-input/config-root/ros/
+    install -m 0644 ${WORKDIR}/ros/ardupilot_params.yaml ${WORKDIR}/bundle-input/config-root/ros/
 
     cat > ${WORKDIR}/bundle-input/manifest.raucm << MANIFEST
 [update]

@@ -59,21 +59,6 @@ The recipe installs `/etc/udev/rules.d/99-vcio.rules` to grant access to
 KERNEL=="vcio", MODE="0666"
 ```
 
-## Known recipe quirks
-
-`ros_ament_python` installs with prefix `/` instead of `/opt/ros/jazzy`.
-`do_install:append` relocates all files to the correct paths:
-
-| After `ros_ament_python` | Target |
-|---|---|
-| `/python3.12/` | `/opt/ros/jazzy/lib/python3.12/` |
-| `/lib/resource_monitor/` | `/opt/ros/jazzy/lib/resource_monitor/` |
-| `/ament_index/` | `/opt/ros/jazzy/share/ament_index/` |
-| `/resource_monitor/` | `/opt/ros/jazzy/share/resource_monitor/` |
-
-The shebang in the generated entry-point script is also patched — `ros_ament_python`
-writes the native build-host Python path which is invalid on the target.
-
 ## Pinning SRCREV
 
 Currently set to `${AUTOREV}` (always latest `main`). Pin to a specific commit

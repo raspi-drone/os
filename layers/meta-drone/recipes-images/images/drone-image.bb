@@ -62,6 +62,7 @@ IMAGE_INSTALL += " \
     drone-foxglove-bridge \
     drone-mavros \
     drone-resource-monitor \
+    drone-ardupilot-configurator \
 "
 
 # Mountpoints for external Partition

@@ -3,7 +3,10 @@ HOMEPAGE = "https://github.com/raspi-drone/resource-monitor"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
+inherit ros_distro_jazzy
 inherit ros_ament_python
+
+ROS_BPN = "resource_monitor"
 
 SRC_URI = " \
     git://github.com/raspi-drone/resource-monitor.git;protocol=https;branch=main \
@@ -27,32 +30,6 @@ RDEPENDS:${PN} += " \
 "
 
 do_install:append() {
-    ROS_DIR="${D}/opt/ros/jazzy"
-
-    if [ -d "${D}/python3.12" ]; then
-        install -d ${ROS_DIR}/lib
-        cp -r ${D}/python3.12 ${ROS_DIR}/lib/
-        rm -rf ${D}/python3.12
-    fi
-    if [ -d "${D}/lib/resource_monitor" ]; then
-        install -d ${ROS_DIR}/lib
-        cp -r ${D}/lib/resource_monitor ${ROS_DIR}/lib/
-        rm -rf ${D}/lib
-    fi
-    if [ -d "${D}/ament_index" ]; then
-        install -d ${ROS_DIR}/share
-        cp -r ${D}/ament_index ${ROS_DIR}/share/
-        rm -rf ${D}/ament_index
-    fi
-    if [ -d "${D}/resource_monitor" ]; then
-        install -d ${ROS_DIR}/share
-        cp -r ${D}/resource_monitor ${ROS_DIR}/share/
-        rm -rf ${D}/resource_monitor
-    fi
-
-    find ${ROS_DIR}/lib/resource_monitor -type f -exec \
-        sed -i '1s|^#!.*|#!/usr/bin/env python3|' {} \;
-
     install -d ${D}${sysconfdir}/udev/rules.d
     echo 'KERNEL=="vcio", MODE="0666"' \
         > ${D}${sysconfdir}/udev/rules.d/99-vcio.rules

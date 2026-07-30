@@ -199,7 +199,7 @@ The `meta-drone` layer provides:
 - `recipes-core/base-files/` — custom fstab
 - `recipes-bsp/uboot/` — U-Boot configuration for RPi5/CM5
 - `recipes-network/` — modem, WireGuard, firewall
-- `recipes-ros/` — ROS2 Jazzy, MAVROS, Foxglove Bridge, DDS config
+- `recipes-ros/` — ROS2 Jazzy, MAVROS, Foxglove Bridge, DDS config, ArduPilot Configurator
 - `wic/drone-image.wks.in` — GPT partition layout
 
 ## Notes
