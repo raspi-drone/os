@@ -63,6 +63,9 @@ IMAGE_INSTALL += " \
     drone-mavros \
     drone-resource-monitor \
     drone-ardupilot-configurator \
+    camera-ros \
+    compressed-image-transport \
+    drone-camera \
 "
 
 # Mountpoints for external Partition

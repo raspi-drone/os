@@ -1,0 +1,16 @@
+[Unit]
+Description=Camera Nodes (camera_ros, cam0=imx708 cam1=imx477)
+After=network.target
+
+[Service]
+Type=simple
+Environment=HOME=/root
+ExecStart=/bin/bash -c '\
+    source /etc/profile.d/ros2.sh && \
+    ros2 launch drone_camera camera.launch.py'
+Restart=on-failure
+RestartSec=5
+SupplementaryGroups=video
+
+[Install]
+WantedBy=multi-user.target

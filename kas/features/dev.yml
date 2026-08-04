@@ -17,6 +17,7 @@ local_conf_header:
         python3-colcon-common-extensions \
         openssh-ssh \
         openssh-scp \
+        libcamera-apps \
     "
 
     # rootfs-A/B slots are fixed at 4G (layers/meta-drone/wic/drone-image.wks.in);
