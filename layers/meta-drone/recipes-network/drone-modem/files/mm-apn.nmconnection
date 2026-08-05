@@ -8,8 +8,8 @@ apn=gprs.swisscom.ch
 
 [ipv4]
 method=auto
-route-metric=100
+route-metric=700
 
 [ipv6]
 method=auto
-route-metric=100
+route-metric=700
