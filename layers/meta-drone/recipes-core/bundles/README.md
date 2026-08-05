@@ -33,9 +33,23 @@ bundles/
     ├── modem/
     │   └── mm-apn.nmconnection
     └── ros/
-        ├── mavros_params.yaml
         └── ardupilot_params.yaml
 ```
+
+`resource_monitor_params.yaml` and `ardupilot_configurator_params.yaml` are
+**not** duplicated here — they live in
+`recipes-ros/drone-resource-monitor/files/` and
+`recipes-ros/drone-ardupilot-configurator/files/` respectively (owned by the
+node recipes that consume them), and are pulled in via `FILESEXTRAPATHS` in
+`drone-config-bundle.bb` / `drone-full-bundle.bb`. `ardupilot_params.yaml`
+stays here since it's drone-specific runtime data (FC parameter snapshot),
+not part of any recipe's own default config.
+
+There used to be a `mavros_params.yaml` here too, but it was dead: nothing
+ever read it (`mavros.service` passes no launch arguments, and
+`mavros.launch.py`'s hardcoded defaults didn't match its values), and its
+YAML schema wasn't even a valid ROS 2 parameters file (`ros__parameters` was
+missing). Removed rather than wired up.
 
 ## PKI Setup
 
@@ -86,8 +100,9 @@ bundle-input/
     ├── wireguard/wg0.nmconnection
     ├── modem/mm-apn.nmconnection
     └── ros/
-        ├── mavros_params.yaml
-        └── ardupilot_params.yaml
+        ├── ardupilot_params.yaml
+        ├── resource_monitor_params.yaml
+        └── ardupilot_configurator_params.yaml
 ```
 
 The hook uses `$RAUC_BUNDLE_MOUNT_POINT` to locate the bundle content and
