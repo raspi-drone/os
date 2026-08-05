@@ -1,7 +1,7 @@
 ardupilot_configurator:
   ros__parameters:
-    ardupilot_config: "~/ardupilot_params.yaml"
-    auto_apply_configuration: true
+    ardupilot_config: "/config/ros/ardupilot_params.yaml"
+    auto_apply_configuration: false
     startup_fetch_timeout: 120.0
     startup_fetch_retry_interval: 2.0
     ignore_params:

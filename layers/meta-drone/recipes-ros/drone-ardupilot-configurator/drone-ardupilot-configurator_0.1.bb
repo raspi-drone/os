@@ -11,7 +11,6 @@ ROS_BPN = "ardupilot_configurator"
 SRC_URI = " \
     git://github.com/raspi-drone/ardupilot-configurator.git;protocol=https;branch=main \
     file://ardupilot-configurator.service \
-    file://params.yaml \
 "
 
 # SRCREV = "abc1234..."
@@ -33,11 +32,6 @@ RDEPENDS:${PN} += " \
 "
 
 do_install:append() {
-    # Drone-specific defaults (auto_apply_configuration=false, ardupilot_config
-    # pointed at the persistent /config partition) instead of upstream's example.
-    install -m 0644 ${WORKDIR}/params.yaml \
-        ${D}/opt/ros/jazzy/share/ardupilot_configurator/config/params.yaml
-
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/ardupilot-configurator.service \
         ${D}${systemd_system_unitdir}/ardupilot-configurator.service

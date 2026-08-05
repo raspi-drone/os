@@ -9,7 +9,7 @@ Environment=HOME=/root
 ExecStart=/bin/bash -c '\
     source /etc/profile.d/ros2.sh && \
     ros2 launch ardupilot_configurator ardupilot_configurator.launch.py \
-        ardupilot_config:=/config/ros/ardupilot_params.yaml'
+        node_config:=/config/ros/ardupilot_configurator_params.yaml'
 Restart=on-failure
 RestartSec=5
 
