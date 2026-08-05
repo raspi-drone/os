@@ -1,0 +1,81 @@
+rpi_monitor_node:
+  ros__parameters:
+    disk_device: "mmcblk0"
+    network_interface: "wwan0"
+    update_rate: 1.0
+    modem_id: "0"
+
+    metrics:
+      - cpu_temp
+      - cpu_usage
+      - memory_usage
+      - disk_space
+      - disk_read_speed
+      - disk_write_speed
+      - network_upload_speed
+      - network_download_speed
+      - modem_signal_quality
+      - modem_rssi
+
+    cpu_temp:
+      normal_message: "CPU temperature is normal"
+      warning_message: "CPU temperature is high"
+      warning_threshold: 70.0
+      error_message: "CPU temperature is critical"
+      error_threshold: 85.0
+    cpu_usage:
+      normal_message: "CPU usage is normal"
+      warning_message: "CPU usage is high"
+      warning_threshold: 80.0
+      error_message: "CPU usage is critical"
+      error_threshold: 90.0
+    memory_usage:
+      normal_message: "Memory usage is normal"
+      warning_message: "Memory usage is high"
+      warning_threshold: 70.0
+      error_message: "Memory usage is critical"
+      error_threshold: 90.0
+    disk_space:
+      normal_message: "Disk space is normal"
+      warning_message: "Disk space is low"
+      warning_threshold: 70.0
+      error_message: "Disk space is critically low"
+      error_threshold: 90.0
+    disk_read_speed:
+      normal_message: "Disk read speed is normal"
+      warning_message: "Disk read speed is high"
+      warning_threshold: 50.0
+      error_message: "Disk read speed is critically high"
+      error_threshold: 100.0
+    disk_write_speed:
+      normal_message: "Disk write speed is normal"
+      warning_message: "Disk write speed is high"
+      warning_threshold: 50.0
+      error_message: "Disk write speed is critically high"
+      error_threshold: 100.0
+    network_upload_speed:
+      normal_message: "Network upload speed is normal"
+      warning_message: "Network upload speed is high"
+      warning_threshold: 50.0
+      error_message: "Network upload speed is critically high"
+      error_threshold: 100.0
+    network_download_speed:
+      normal_message: "Network download speed is normal"
+      warning_message: "Network download speed is high"
+      warning_threshold: 50.0
+      error_message: "Network download speed is critically high"
+      error_threshold: 100.0
+    modem_signal_quality:
+      normal_message: "Modem signal quality is good"
+      warning_message: "Modem signal quality is weak"
+      warning_threshold: 40.0
+      error_message: "Modem signal quality is critical"
+      error_threshold: 20.0
+      higher_is_worse: false
+    modem_rssi:
+      normal_message: "Modem RSSI is good"
+      warning_message: "Modem RSSI is weak"
+      warning_threshold: -90.0
+      error_message: "Modem RSSI is critical"
+      error_threshold: -105.0
+      higher_is_worse: false
